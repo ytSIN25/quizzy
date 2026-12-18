@@ -4,9 +4,9 @@ A multiple-choice quiz app that runs your own quiz JSON files. One web app (`web
 
 | Target | Folder | How to run |
 |---|---|---|
-| Static webpage | `web/` | Open `web/index.html`, or host the folder anywhere (GitHub Pages etc.) |
+| Static webpage | `web/` | **Live: https://ytsin25.github.io/quizzy/** (redeployed from `web/` on every push). Or open `web/index.html` locally |
 | Arch Linux app | `desktop/` | `cd desktop && makepkg -si` → run `quizzy` (uses the system `electron` package). Dev: `electron desktop` |
-| Android app | `mobile/` | `./mobile/setup.sh` → installs `mobile/android/app/build/outputs/apk/debug/app-debug.apk` |
+| Android app | `mobile/` | Download the APK from [Releases](https://github.com/ytSIN25/quizzy/releases/latest). Build it yourself with `./mobile/setup.sh` |
 
 After changing anything in `web/`, rebuild the APK with `cd mobile && npm run apk`
 (the Linux package picks up `web/` when you run `makepkg -si` again).
