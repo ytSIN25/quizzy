@@ -1,11 +1,11 @@
 {
   "name": "quizzy-mobile",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "scripts": {
     "copy-web": "rm -rf www && cp -r ../web www && rm -f www/sw.js",
     "sync": "npm run copy-web && npx cap sync android",
-    "apk": "npm run sync && cd android && ./gradlew assembleDebug"
+    "apk": "npm run sync && ./set-version.sh && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",

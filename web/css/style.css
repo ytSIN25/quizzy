@@ -11,12 +11,30 @@
   --bad: #dc2626;
   --bad-soft: #fdecec;
   --warn: #d97706;
+  --warn-soft: #fff4e0;
   --radius: 12px;
   --shadow: 0 1px 2px rgba(20, 24, 40, .06), 0 2px 8px rgba(20, 24, 40, .05);
   color-scheme: light dark;
 }
+/* Dark colours: used when the user picks Dark, or picks System and the OS is dark. */
+:root[data-theme="dark"] {
+  --bg: #12141b;
+  --card: #1b1e28;
+  --text: #e8eaf2;
+  --muted: #9aa0b4;
+  --line: #2c3040;
+  --accent: #8b85ff;
+  --accent-soft: #2a2850;
+  --good: #4ade80;
+  --good-soft: #17301f;
+  --bad: #f87171;
+  --bad-soft: #3a1c1c;
+  --shadow: none;
+  --warn-soft: #3a2c12;
+  color-scheme: dark;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #12141b;
     --card: #1b1e28;
     --text: #e8eaf2;
@@ -29,8 +47,10 @@
     --bad: #f87171;
     --bad-soft: #3a1c1c;
     --shadow: none;
+    --warn-soft: #3a2c12;
   }
 }
+:root[data-theme="light"] { color-scheme: light; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -116,8 +136,7 @@ main { max-width: 860px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
 }
 .badge.good { background: var(--good-soft); color: var(--good); }
 .badge.bad { background: var(--bad-soft); color: var(--bad); }
-.badge.warn { background: #fff4e0; color: var(--warn); }
-@media (prefers-color-scheme: dark) { .badge.warn { background: #3a2c12; } }
+.badge.warn { background: var(--warn-soft); color: var(--warn); }
 
 .empty { text-align: center; padding: 2.5rem 1rem; color: var(--muted); }
 .empty .big { font-size: 2.5rem; }
@@ -274,3 +293,11 @@ code { background: var(--bg); border: 1px solid var(--line); border-radius: 5px;
 .section-title h2 { overflow-wrap: anywhere; }
 @media (max-width: 640px) { .folder-kind { display: none; } }
 @media (hover: none) { .kbd-hint { display: none; } }
+
+/* theme toggle in the top bar */
+.theme-btn {
+  flex: none; width: 2.3rem; height: 2.3rem; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--card); cursor: pointer; font-size: 1.05rem; display: grid; place-items: center;
+}
+.theme-btn:hover { border-color: var(--accent); }
+@media (max-width: 640px) { .theme-btn { margin-left: auto; } }

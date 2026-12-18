@@ -8,7 +8,7 @@
     folders: [],   // { id, kind, name, ref, count, errors: [{name, message}], scannedAt }
     reports: [],   // newest first
     session: null, // quiz in progress
-    settings: { random: true, instant: true },
+    settings: { random: true, instant: true, theme: 'system' },
     reportFilter: {}, // reportId -> 'wrong' | 'all' (UI only)
   };
 
@@ -688,6 +688,28 @@
 
   window.addEventListener('hashchange', () => { closeModal(); render(); window.scrollTo({ top: 0 }); });
 
+  // ---------------------------------------------------------------- theme
+  const THEMES = { system: ['🖥️', 'System'], light: ['☀️', 'Light'], dark: ['🌙', 'Dark'] };
+  const themeBtn = $('#theme-btn');
+
+  function applyTheme() {
+    const t = THEMES[S.settings.theme] ? S.settings.theme : 'system';
+    if (t === 'system') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('quizzy-theme', t); } catch (e) { /* storage blocked: theme still applies this session */ }
+    themeBtn.textContent = THEMES[t][0];
+    themeBtn.title = `Theme: ${THEMES[t][1]} (click to change)`;
+    themeBtn.setAttribute('aria-label', themeBtn.title);
+  }
+
+  themeBtn.addEventListener('click', () => {
+    const order = Object.keys(THEMES);
+    S.settings.theme = order[(order.indexOf(S.settings.theme) + 1) % order.length];
+    applyTheme();
+    save('settings');
+    toast(`Theme: ${THEMES[S.settings.theme][1]}${S.settings.theme === 'system' ? ' (follows your device)' : ''}`);
+  });
+
   // ---------------------------------------------------------------- boot
   async function boot() {
     try {
@@ -701,6 +723,7 @@
     } catch (e) {
       toast('Storage unavailable: ' + e.message, true);
     }
+    applyTheme();
     render();
     await rescanAll();
     if (currentRoute().name === 'library') render();

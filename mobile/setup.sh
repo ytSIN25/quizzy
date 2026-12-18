@@ -24,6 +24,7 @@ echo "sdk.dir=$ANDROID_HOME" > android/local.properties
 
 ./make-icons.sh
 npx cap sync android
+./set-version.sh
 (cd android && ./gradlew assembleDebug)
 echo
 echo "APK: $(pwd)/android/app/build/outputs/apk/debug/app-debug.apk"

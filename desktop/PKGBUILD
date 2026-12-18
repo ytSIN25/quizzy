@@ -1,7 +1,7 @@
 # Build & install:  cd desktop && makepkg -si
 pkgname=quizzy
-pkgver=1.0.0
-pkgrel=2
+pkgver=1.1.0
+pkgrel=1
 pkgdesc="MCQ quiz app for your own JSON quiz files"
 arch=('any')
 license=('MIT')

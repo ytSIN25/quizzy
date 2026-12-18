@@ -1,5 +1,5 @@
 /* Network-first cache of the app shell so the hosted web version works offline. */
-const CACHE = 'quizzy-v2';
+const CACHE = 'quizzy-v3';
 const SHELL = ['./', 'index.html', 'css/style.css', 'js/store.js', 'js/parser.js', 'js/sources.js',
   'js/lightbox.js', 'js/sample.js', 'js/app.js', 'icon.svg', 'icon-512.png', 'manifest.webmanifest'];
 

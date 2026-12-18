@@ -1,6 +1,6 @@
 {
   "name": "quizzy",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "MCQ quiz app for your own JSON quiz files",
   "main": "main.js",
   "license": "MIT",

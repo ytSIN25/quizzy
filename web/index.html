@@ -8,6 +8,10 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* apply the saved theme before first paint (the full settings load later from IndexedDB) */
+    try { var t = localStorage.getItem('quizzy-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -17,6 +21,7 @@
       <a href="#/quiz" data-tab="quiz"><span class="ti">✏️</span><span>Quiz</span></a>
       <a href="#/reports" data-tab="reports"><span class="ti">📊</span><span>Reports</span></a>
     </nav>
+    <button class="theme-btn" id="theme-btn" type="button" title="Theme">🖥️</button>
   </header>
 
   <main id="view"></main>
