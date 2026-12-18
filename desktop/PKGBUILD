@@ -1,0 +1,20 @@
+# Build & install:  cd desktop && makepkg -si
+pkgname=quizzy
+pkgver=1.0.0
+pkgrel=2
+pkgdesc="MCQ quiz app for your own JSON quiz files"
+arch=('any')
+license=('MIT')
+depends=('electron')
+source=()
+
+package() {
+  local root="$startdir/.."
+  install -d "$pkgdir/usr/lib/quizzy"
+  install -m644 "$startdir/main.js" "$startdir/preload.js" "$startdir/package.json" "$pkgdir/usr/lib/quizzy/"
+  cp -r "$root/web" "$pkgdir/usr/lib/quizzy/web"
+  install -Dm755 "$startdir/quizzy.sh" "$pkgdir/usr/bin/quizzy"
+  install -Dm644 "$startdir/quizzy.desktop" "$pkgdir/usr/share/applications/quizzy.desktop"
+  install -Dm644 "$root/web/icon.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/quizzy.svg"
+  install -Dm644 "$root/web/icon-512.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/quizzy.png"
+}

@@ -1,0 +1,8 @@
+{
+  "appId": "com.quizzy.app",
+  "appName": "Quizzy",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  }
+}

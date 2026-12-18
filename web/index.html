@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4f46e5">
+  <title>Quizzy</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="icon.svg" alt=""> Quizzy</div>
+    <nav class="tabs">
+      <a href="#/library" data-tab="library"><span class="ti">📚</span><span>Library</span></a>
+      <a href="#/quiz" data-tab="quiz"><span class="ti">✏️</span><span>Quiz</span></a>
+      <a href="#/reports" data-tab="reports"><span class="ti">📊</span><span>Reports</span></a>
+    </nav>
+  </header>
+
+  <main id="view"></main>
+
+  <div id="modal" class="modal" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/sources.js"></script>
+  <script src="js/lightbox.js"></script>
+  <script src="js/sample.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

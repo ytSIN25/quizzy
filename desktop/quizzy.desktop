@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Quizzy
+Comment=Practice multiple-choice quizzes from your own JSON files
+Exec=quizzy %U
+Icon=quizzy
+Terminal=false
+Categories=Education;
+Keywords=quiz;test;
